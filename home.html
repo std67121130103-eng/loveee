@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Sweet World 💕</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Itim&display=swap');
+
+body{
+    margin:0;
+    font-family:'Itim',cursive;
+    height:100vh;
+    overflow:hidden;
+    background: linear-gradient(to bottom,#a8d4f5 60%, #f8d7e8 100%);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    opacity:0;
+    transition:opacity 1s ease;
+}
+
+body.show{
+    opacity:1;
+}
+
+/* ===== เมฆ ===== */
+.cloud{
+    position:absolute;
+    background:white;
+    width:140px;
+    height:70px;
+    border-radius:50px;
+    opacity:0.9;
+    animation:float 40s linear infinite;
+}
+
+.cloud::before,
+.cloud::after{
+    content:'';
+    position:absolute;
+    background:white;
+    border-radius:50%;
+}
+
+.cloud::before{
+    width:80px;
+    height:80px;
+    top:-35px;
+    left:20px;
+}
+
+.cloud::after{
+    width:70px;
+    height:70px;
+    top:-25px;
+    right:20px;
+}
+
+@keyframes float{
+    from{ transform:translateX(-200px); }
+    to{ transform:translateX(120vw); }
+}
+
+/* ===== ดาว ===== */
+.star{
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:#fff;
+    border-radius:50%;
+    animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:0.3;}
+    to{opacity:1;}
+}
+
+/* ===== กล่อง 3D (ใส่รูปตรงนี้) ===== */
+.card{
+    position:relative;
+    z-index:2;
+    width:90%;
+    max-width:420px;
+    height:420px;
+    border-radius:35px;
+    overflow:hidden;
+
+    /* 👇 ใส่รูปตรงนี้ */
+    background:url("123.png") center/cover no-repeat;
+
+    box-shadow:
+        20px 20px 50px rgba(0,0,0,0.2),
+        -15px -15px 40px rgba(255,255,255,0.9);
+
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+/* ===== ข้อความซ้อน ===== */
+.content{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    padding:25px;
+    background:linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+    color:white;
+    text-align:center;
+}
+
+/* ===== ปุ่ม ===== */
+button{
+    margin-top:10px;
+    padding:10px 25px;
+    border:none;
+    border-radius:25px;
+    background: linear-gradient(145deg, #ff9ecf, #ff7eb9);
+    color:white;
+    font-size:1rem;
+    cursor:pointer;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    transition:0.2s;
+}
+
+button:active{
+    transform:scale(0.95);
+}
+</style>
+</head>
+
+<body>
+
+<div class="cloud" style="top:10%; animation-duration:45s;"></div>
+<div class="cloud" style="top:25%; animation-duration:60s;"></div>
+<div class="cloud" style="top:5%; animation-duration:50s;"></div>
+
+<div class="card">
+    <div class="content">
+        <h2>Welcome My Love 💖</h2>
+        <button onclick="goNext()">ไปหน้าถัดไป ✨</button>
+    </div>
+</div>
+
+<script>
+window.onload = function(){
+    document.body.classList.add("show");
+}
+
+for(let i=0;i<40;i++){
+    let star=document.createElement("div");
+    star.className="star";
+    star.style.top=Math.random()*100+"vh";
+    star.style.left=Math.random()*100+"vw";
+    star.style.animationDuration=(Math.random()*2+1)+"s";
+    document.body.appendChild(star);
+}
+
+function goNext(){
+    document.body.classList.remove("show");
+    setTimeout(()=>{
+        window.location.href="page2.html";
+    },1000);
+}
+</script>
+
+</body>
+</html>
